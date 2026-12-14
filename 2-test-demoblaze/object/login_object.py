@@ -6,3 +6,4 @@ class LoginObjects:
     login_username = (By.XPATH, "//input[@id='loginusername']")
     login_password = (By.XPATH, "//input[@id='loginpassword']")
     login_button = (By.XPATH, "//button[normalize-space()='Log in']")
+    login_cancel_button = (By.XPATH, "//div[@id='logInModal']//button[normalize-space()='Close']")

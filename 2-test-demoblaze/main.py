@@ -16,16 +16,16 @@ class TestDemoblaze:
         password = "testpassword"
 
         signupProcess = SignupProcess(self.driver)
-        signupProcess.signup(username, password)
+        signupProcess.process(username, password)
 
         loginProcess = LoginProcess(self.driver)
-        loginProcess.login(username, password)
+        loginProcess.process(username, password)
 
         contactProcess = ContactProcess(self.driver)
-        contactProcess.contact("testuser", "testpassword", "testpassword")
+        contactProcess.process("testuser", "testpassword", "testpassword")
 
         logoutProcess = LogoutProcess(self.driver)
-        logoutProcess.logout()
+        logoutProcess.process()
 
 if __name__ == "__main__":
     test = TestDemoblaze()

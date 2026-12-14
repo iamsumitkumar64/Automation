@@ -6,3 +6,4 @@ class SignupObjects:
     signup_username = (By.XPATH, "//input[@id='sign-username']")
     signup_password = (By.XPATH, "//input[@id='sign-password']")
     signup_button = (By.XPATH, "//button[normalize-space()='Sign up']")
+    signup_cancel_button = (By.XPATH, "//div[@id='signInModal']//button[normalize-space()='Close']")
