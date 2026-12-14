@@ -1,6 +1,6 @@
 from selenium.webdriver.support import expected_conditions as EC
-from config.webDriverWaitConfig import WebDriverWaitConfig
-from object.signupObject import SignupObjects
+from config.web_driver_wait_config import WebDriverWaitConfig
+from object.signup_object import SignupObjects
 
 
 class SignupProcess:

@@ -1,5 +1,5 @@
 from selenium.webdriver.support.ui import WebDriverWait
-from config.envConfig import EnvConfig
+from config.env_config import EnvConfig
 
 class WebDriverWaitConfig:
     def __init__(self, driver):

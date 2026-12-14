@@ -1,6 +1,6 @@
 from selenium.webdriver.support import expected_conditions as EC
-from config.webDriverWaitConfig import WebDriverWaitConfig
-from object.contactObject import ContactObjects
+from config.web_driver_wait_config import WebDriverWaitConfig
+from object.contact_object import ContactObjects
 
 class ContactProcess:
     def __init__(self, driver):

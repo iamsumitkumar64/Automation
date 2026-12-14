@@ -1,10 +1,10 @@
 import time
-from config.driverConfig import DriverConfig
-from config.envConfig import EnvConfig
-from process.signupProcess import SignupProcess
-from process.logoutProcess import LogoutProcess
-from process.loginProcess import LoginProcess
-from process.contactProcess import ContactProcess
+from config.driver_config import DriverConfig
+from config.env_config import EnvConfig
+from process.signup_process import SignupProcess
+from process.logout_process import LogoutProcess
+from process.login_process import LoginProcess
+from process.contact_process import ContactProcess
 
 class TestDemoblaze:
     def __init__(self):

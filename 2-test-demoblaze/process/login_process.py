@@ -1,6 +1,6 @@
 from selenium.webdriver.support import expected_conditions as EC
-from config.webDriverWaitConfig import WebDriverWaitConfig
-from object.loginObject import LoginObjects
+from config.web_driver_wait_config import WebDriverWaitConfig
+from object.login_object import LoginObjects
 
 
 class LoginProcess:
