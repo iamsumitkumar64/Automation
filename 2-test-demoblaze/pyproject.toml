@@ -1,0 +1,8 @@
+[project]
+name = "2-test-demoblaze"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "selenium>=4.55.0",
+]
