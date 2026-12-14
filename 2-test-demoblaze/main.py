@@ -4,6 +4,7 @@ from config.envConfig import EnvConfig
 from process.signupProcess import SignupProcess
 from process.logoutProcess import LogoutProcess
 from process.loginProcess import LoginProcess
+from process.contactProcess import ContactProcess
 
 class TestDemoblaze:
     def __init__(self):
@@ -19,6 +20,9 @@ class TestDemoblaze:
 
         loginProcess = LoginProcess(self.driver)
         loginProcess.login(username, password)
+
+        contactProcess = ContactProcess(self.driver)
+        contactProcess.contact("testuser", "testpassword", "testpassword")
 
         logoutProcess = LogoutProcess(self.driver)
         logoutProcess.logout()
