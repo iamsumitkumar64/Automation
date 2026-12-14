@@ -3,6 +3,7 @@ from config.driverConfig import DriverConfig
 from config.envConfig import EnvConfig
 from process.signupProcess import SignupProcess
 from process.logoutProcess import LogoutProcess
+from process.loginProcess import LoginProcess
 
 class TestDemoblaze:
     def __init__(self):
@@ -16,10 +17,15 @@ class TestDemoblaze:
         signupProcess = SignupProcess(self.driver)
         signupProcess.signup(username, password)
 
+        loginProcess = LoginProcess(self.driver)
+        loginProcess.login(username, password)
+
         logoutProcess = LogoutProcess(self.driver)
         logoutProcess.logout()
 
 if __name__ == "__main__":
     test = TestDemoblaze()
-    test.test_demoblaze()
-    DriverConfig.quit_driver()
+    try:
+        test.test_demoblaze()
+    finally:
+        DriverConfig.quit_driver()

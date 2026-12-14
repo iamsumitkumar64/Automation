@@ -1,15 +1,18 @@
+from selenium.webdriver.support import expected_conditions as EC
+from config.webDriverWaitConfig import WebDriverWaitConfig
 from object.signupObject import SignupObjects
 
+
 class SignupProcess:
-    def __init__(self,driver):
-        self.driver=driver
-        self.signupObjects=SignupObjects()
+    def __init__(self, driver):
+        self.driver = driver
+        self.signupObjects = SignupObjects()
+        self.wait = WebDriverWaitConfig(driver)
 
-    def signup(self,username,password):
-        self.driver.find_element(*self.signupObjects.signup_modal).click()
-        self.driver.implicitly_wait(10)
+    def signup(self, username, password):
+        self.wait.wait(EC.element_to_be_clickable, self.signupObjects.signup_modal).click()
 
-        self.driver.find_element(*self.signupObjects.signup_username).send_keys(username)
-        self.driver.find_element(*self.signupObjects.signup_password).send_keys(password)
-        self.driver.find_element(*self.signupObjects.signup_button).click()
-        self.driver.implicitly_wait(10)
+        self.wait.wait(EC.visibility_of_element_located, self.signupObjects.signup_username).send_keys(username)
+        self.wait.wait(EC.visibility_of_element_located, self.signupObjects.signup_password).send_keys(password)
+        self.wait.wait(EC.element_to_be_clickable, self.signupObjects.signup_button).click()
+        self.wait.wait(EC.alert_is_present).accept()
