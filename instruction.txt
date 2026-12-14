@@ -1,0 +1,20 @@
+-> Prerequisites (Install if not present)
+    uv (Python package & project manager) ->
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+    Python (>= 3.14) ->
+        uv python install 3.14
+    Google Chrome (required for webdriver.Chrome; Selenium Manager handles chromedriver) ->
+        sudo apt update && sudo apt install -y google-chrome-stable
+
+
+-> Setup Deps & Env (in 1-test-login)
+    (cd 1-test-login && cp .env.example .env && uv sync)
+
+
+-> Run Project -> uv run main.py
+
+
+-> Manage Dependencies (Optional) -> uv add <package-name>
+
+
+-> Clean up venv & cache (optional) -> rm -rf 1-test-login/.venv && find . -type d -name "__pycache__" -exec rm -rf {} +
