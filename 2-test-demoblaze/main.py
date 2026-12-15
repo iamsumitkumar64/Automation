@@ -1,6 +1,7 @@
 import time
 from config.driver_config import DriverConfig
 from config.env_config import EnvConfig
+from process.cart_function import CartProcess
 from process.product_process import ProductProcess
 from process.signup_process import SignupProcess
 from process.logout_process import LogoutProcess
@@ -27,6 +28,9 @@ class TestDemoblaze:
 
         productProcess = ProductProcess(self.driver)
         productProcess.process()
+
+        cartProcess = CartProcess(self.driver)
+        cartProcess.click_place_order_button()
 
         logoutProcess = LogoutProcess(self.driver)
         logoutProcess.process()

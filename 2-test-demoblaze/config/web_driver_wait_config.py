@@ -1,6 +1,5 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from config.env_config import EnvConfig
-import time
 
 class WebDriverWaitConfig:
     def __init__(self, driver):
@@ -11,8 +10,6 @@ class WebDriverWaitConfig:
         )
 
     def wait(self, condition, locator=None):
-        time.sleep(.2)
-
         if locator is not None:
             condition = condition(locator)
 
