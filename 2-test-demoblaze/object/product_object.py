@@ -7,5 +7,5 @@ class ProductObject:
     def product_box(index):
         return (
             By.XPATH,
-            f"//body/div[@id='contcont']/div[@class='row']/div[@class='col-lg-9']/div[@id='tbodyid']/div[{index}]"
+            f"//div[@id='tbodyid']/div[{index}]//a[@class='hrefch']"
         )
