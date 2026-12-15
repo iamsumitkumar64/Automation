@@ -10,6 +10,7 @@ class CartProcess:
 
     def process(self, name, country, city, card, month, year):
         self.CartFunction.open_cart()
+        self.CartFunction.is_order_data_displayed()
         self.CartFunction.click_place_order_button()
         self.CartFunction.is_order_modal_displayed()
         self.CartFunction.insert_field("name", name)
@@ -21,3 +22,4 @@ class CartProcess:
         self.CartFunction.click_purchase_button()
         self.CartFunction.is_order_modal_displayed()
         self.CartFunction.is_order_modal_closed()
+        self.CartFunction.click_purchase_modal_ok_button()

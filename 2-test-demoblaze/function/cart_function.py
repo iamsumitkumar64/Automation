@@ -18,6 +18,9 @@ class CartFunction:
     def open_cart(self):
         self.wait.wait(EC.element_to_be_clickable, self.cartObject.cart_button).click()
 
+    def is_order_data_displayed(self):
+        return self.wait.wait(EC.visibility_of_element_located, self.cartObject.cart_table_data).is_displayed()
+
     def click_place_order_button(self):
         self.wait.wait(EC.element_to_be_clickable, self.cartObject.place_order_button).click()
 
@@ -32,3 +35,6 @@ class CartFunction:
 
     def click_purchase_button(self):
         self.wait.wait(EC.element_to_be_clickable, self.cartObject.purchase_button).click()
+
+    def click_purchase_modal_ok_button(self):
+        self.wait.wait(EC.element_to_be_clickable, self.cartObject.purchase_modal_ok_button).click()

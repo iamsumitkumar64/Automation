@@ -1,7 +1,7 @@
 import time
 from config.driver_config import DriverConfig
 from config.env_config import EnvConfig
-from process.cart_function import CartProcess
+from process.cart_process import CartProcess
 from process.product_process import ProductProcess
 from process.signup_process import SignupProcess
 from process.logout_process import LogoutProcess
