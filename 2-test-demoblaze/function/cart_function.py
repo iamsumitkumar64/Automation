@@ -6,6 +6,14 @@ class CartFunction:
     def __init__(self, driver):
         self.cartObject = CartObject()
         self.wait = WebDriverWaitConfig(driver)
+        self.fields = {
+            "name": self.cartObject.order_name,
+            "country": self.cartObject.order_country,
+            "city": self.cartObject.order_city,
+            "card": self.cartObject.order_card,
+            "month": self.cartObject.order_month,
+            "year": self.cartObject.order_year,
+        }
 
     def open_cart(self):
         self.wait.wait(EC.element_to_be_clickable, self.cartObject.cart_button).click()
@@ -18,3 +26,9 @@ class CartFunction:
     
     def is_order_modal_closed(self):
         return self.wait.wait(EC.element_to_be_clickable, self.cartObject.close_order_modal_button).click()
+
+    def insert_field(self, field_name, value):
+        self.wait.wait(EC.visibility_of_element_located, self.fields[field_name]).send_keys(value)
+
+    def click_purchase_button(self):
+        self.wait.wait(EC.element_to_be_clickable, self.cartObject.purchase_button).click()

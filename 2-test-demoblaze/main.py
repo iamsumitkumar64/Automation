@@ -30,7 +30,7 @@ class TestDemoblaze:
         productProcess.process()
 
         cartProcess = CartProcess(self.driver)
-        cartProcess.click_place_order_button()
+        cartProcess.process("testuser", "USA", "New York", "1234567890123456", "12", "2026")
 
         logoutProcess = LogoutProcess(self.driver)
         logoutProcess.process()
