@@ -7,6 +7,7 @@ class DriverConfig:
     def get_driver(cls):
         if cls.driver is None:
             cls.driver = webdriver.Chrome()
+            cls.driver.maximize_window()
 
         return cls.driver
 
