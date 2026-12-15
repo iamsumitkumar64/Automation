@@ -5,8 +5,8 @@ load_dotenv()
 
 class EnvConfig:
     @staticmethod
-    def get_web_url():
-        return os.getenv("WEB_URL")
+    def get_WEB_PAGE_URL():
+        return os.getenv("WEB_PAGE_URL")
 
     @staticmethod
     def get_generic_driver_wait():

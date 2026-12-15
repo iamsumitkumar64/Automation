@@ -27,7 +27,7 @@ class SignupFunction:
         self.wait.wait(EC.element_to_be_clickable, self.signupObjects.signup_cancel_button).click()
 
     def accept_alert(self):
-        self.wait.wait(EC.alert_is_present).accept()
+        self.wait.wait(EC.alert_is_present()).accept()
 
     def is_signup_modal_closed(self):
         return self.wait.wait(EC.invisibility_of_element_located, self.signupObjects.signup_modal_container)

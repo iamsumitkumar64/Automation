@@ -28,7 +28,7 @@ class ContactFunction:
         self.wait.wait(EC.element_to_be_clickable, self.contactObjects.contact_cancel_button).click()
 
     def accept_alert(self):
-        self.wait.wait(EC.alert_is_present).accept()
+        self.wait.wait(EC.alert_is_present()).accept()
 
     def is_contact_modal_closed(self):
         return self.wait.wait(EC.invisibility_of_element_located, self.contactObjects.contact_modal_container)
