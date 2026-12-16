@@ -1,0 +1,11 @@
+services:
+  demoblaze-test:
+    build:
+      context: .
+      dockerfile: dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./screenshots:/app/screenshots
+      - ./Reports:/app/Reports
+    command: uv run pytest ./test.py -v

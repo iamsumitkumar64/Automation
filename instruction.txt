@@ -15,6 +15,10 @@
     Build Command -> docker build --no-cache -t <image-name> .
     Run Command -> docker run -it demoblaze-tests bash
 
+-> If using Docker Compose alone ->
+    docker compose up --build
+-> Stop & Clean Docker Compose
+    docker compose down -v
 
 -> Run Project Automation -> 
                 - uv run main.py
