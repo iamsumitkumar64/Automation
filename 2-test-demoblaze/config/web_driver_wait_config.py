@@ -11,7 +11,7 @@ class WebDriverWaitConfig:
         )
 
     def wait(self, condition, locator=None):
-        time.sleep(.3)
+        time.sleep(.1)
 
         if locator is not None:
             condition = condition(locator)

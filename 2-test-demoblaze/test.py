@@ -63,3 +63,4 @@ def test_logout():
     logoutProcess = LogoutProcess(driver)
     logoutProcess.process()
     driver.save_screenshot("screenshots/06_logout.png")
+    DriverConfig.quit_driver()
