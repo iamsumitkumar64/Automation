@@ -10,43 +10,42 @@ from process.signup_process import SignupProcess
 from process.logout_process import LogoutProcess
 from process.login_process import LoginProcess
 from process.contact_process import ContactProcess
+import pytest
 
 authenticate_data = AuthenticateData().get_data()
 contact_data = ContactData().get_data()
 purchase_data = PurchaseData().get_data()
 
-def get_driver():
-    driver = DriverConfig.get_driver()
-    driver.get(EnvConfig.get_WEB_PAGE_URL() or '')
-    return driver
+@pytest.fixture()
+def driver():
+    browser = DriverConfig.get_driver()
+    browser.get(EnvConfig.get_WEB_PAGE_URL() or '')
+    yield browser
+    DriverConfig().quit_driver()
 
-def test_signup():
-    driver = get_driver()
+def test_signup(driver):
     os.makedirs("screenshots", exist_ok=True)
     signupProcess = SignupProcess(driver)
     signupProcess.process(authenticate_data.username, authenticate_data.password)
     driver.save_screenshot("screenshots/01_signup.png")
 
-def test_login():
-    driver = get_driver()
+def test_login(driver):
     loginProcess = LoginProcess(driver)
     loginProcess.process(authenticate_data.username, authenticate_data.password)
     driver.save_screenshot("screenshots/02_login.png")
 
-def test_contact():
-    driver = get_driver()
+def test_contact(driver):
     contactProcess = ContactProcess(driver)
     contactProcess.process(contact_data.email, contact_data.name, contact_data.message)
     driver.save_screenshot("screenshots/03_contact.png")
 
-def test_product():
-    driver = get_driver()
+def test_product(driver):
     productProcess = ProductProcess(driver)
     productProcess.process()
     driver.save_screenshot("screenshots/04_product.png")
 
-def test_cart():
-    driver = get_driver()
+def test_cart(driver):
+    test_product(driver)
     cartProcess = CartProcess(driver)
     cartProcess.process(
         purchase_data.name,
@@ -58,9 +57,8 @@ def test_cart():
     )
     driver.save_screenshot("screenshots/05_cart.png")
 
-def test_logout():
-    driver = get_driver()
+def test_logout(driver):
+    test_login(driver)
     logoutProcess = LogoutProcess(driver)
     logoutProcess.process()
     driver.save_screenshot("screenshots/06_logout.png")
-    DriverConfig.quit_driver()
