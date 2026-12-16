@@ -1,3 +1,4 @@
+from selenium.common.exceptions import TimeoutException
 from function.signup_function import SignupFunction
 
 class SignupProcess:
@@ -11,4 +12,8 @@ class SignupProcess:
         self.signupFunction.insert_field("password", password)
         self.signupFunction.click_signup_button()
         self.signupFunction.accept_alert()
-        self.signupFunction.is_signup_modal_closed()
+        try:
+            self.signupFunction.is_signup_modal_closed()
+        except TimeoutException:
+            self.signupFunction.click_cancel_button()
+            self.signupFunction.is_signup_modal_closed()

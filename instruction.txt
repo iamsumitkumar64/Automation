@@ -11,15 +11,17 @@
     cd <project-folder> && cp .env.example .env && uv sync
 
 
+-> If using Dockerfile alone ->
+    Build Command -> docker build --no-cache -t <image-name> .
+    Run Command -> docker run -it demoblaze-tests bash
+
+
 -> Run Project Automation -> 
                 - uv run main.py
-
 -> Run Project Pytest -> 
                 - uv run pytest ./test.py -v
-
 -> Run Report Generation -> 
                 - uv run pytest ./test.py  -v -s --html=Reports/report.html --self-contained-html
-
 -> Open Report ->
                 - xdg-open Reports/report.html
                 - use html viewer
