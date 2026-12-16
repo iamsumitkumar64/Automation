@@ -7,17 +7,26 @@
         sudo apt update && sudo apt install -y google-chrome-stable
 
 
--> Setup Deps & Env (in 1-test-login)
-    (cd 1-test-login && cp .env.example .env && uv sync)
+-> Setup Deps & Env (in project folder)
+    cd <project-folder> && cp .env.example .env && uv sync
 
 
--> Run Project Automation -> uv run main.py
--> Run Project Pytest -> uv run pytest ./test.py -v
--> Run Report Generation -> uv run pytest ./test.py  -v -s --html=Reports/report.html --self-contained-html
--> Open Report -> xdg-open Reports/report.html  or  use html viewer  or  live server extension
+-> Run Project Automation -> 
+                - uv run main.py
+
+-> Run Project Pytest -> 
+                - uv run pytest ./test.py -v
+
+-> Run Report Generation -> 
+                - uv run pytest ./test.py  -v -s --html=Reports/report.html --self-contained-html
+
+-> Open Report ->
+                - xdg-open Reports/report.html
+                - use html viewer
+                - live server extension
 
 
 -> Manage Dependencies (Optional) -> uv add <package-name>
 
 
--> Clean up venv & cache (optional) -> rm -rf 1-test-login/.venv && find . -type d -name "__pycache__" -exec rm -rf {} +
+-> Clean up venv & cache (optional) -> find . -type d \( -name ".venv" -o -name "__pycache__" -o -name ".pytest_cache" \) -exec rm -rf {} +
