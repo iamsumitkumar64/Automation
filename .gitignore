@@ -41,5 +41,6 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 
-# Testing images/screenshots
+# Testing containers
 screenshots
+Reports

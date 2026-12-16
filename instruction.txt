@@ -11,7 +11,10 @@
     (cd 1-test-login && cp .env.example .env && uv sync)
 
 
--> Run Project -> uv run main.py
+-> Run Project Automation -> uv run main.py
+-> Run Project Pytest -> uv run pytest ./test.py -v
+-> Run Report Generation -> uv run pytest ./test.py  -v -s --html=Reports/report.html --self-contained-html
+-> Open Report -> xdg-open Reports/report.html  or  use html viewer  or  live server extension
 
 
 -> Manage Dependencies (Optional) -> uv add <package-name>
