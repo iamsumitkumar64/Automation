@@ -12,7 +12,7 @@ class ProductFunction:
         self.wait.wait(EC.element_to_be_clickable,self.product_object.product_box(index)).click()
 
     def add_to_cart(self) -> None:
-        self.wait.wait(EC.url_changes(EnvConfig().get_WEB_PAGE_URL() or ''))
+        self.wait.wait(EC.url_changes(EnvConfig().get_web_page_url() or ''))
         self.wait.wait(EC.element_to_be_clickable,self.product_object.add_to_cart_button).click()
 
     def accept_alert(self):

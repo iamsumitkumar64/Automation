@@ -14,7 +14,7 @@ from process.contact_process import ContactProcess
 class TestDemoblaze:
     def __init__(self):
         self.driver = DriverConfig.get_driver()
-        self.driver.get(EnvConfig.get_WEB_PAGE_URL() or '')
+        self.driver.get(EnvConfig.get_web_page_url() or '')
 
     def test_demoblaze(self):
         os.makedirs("screenshots", exist_ok=True)

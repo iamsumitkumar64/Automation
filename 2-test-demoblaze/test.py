@@ -19,7 +19,7 @@ purchase_data = PurchaseData().get_data()
 @pytest.fixture()
 def driver():
     browser = DriverConfig.get_driver()
-    browser.get(EnvConfig.get_WEB_PAGE_URL() or '')
+    browser.get(EnvConfig.get_web_page_url() or '')
     yield browser
     DriverConfig().quit_driver()
 
