@@ -17,7 +17,7 @@
 
 -> If using Docker Compose ->
     Build Command -> docker compose up -d --build
-    Open shell -> docker compose exec <container-name> sh
+    Open shell -> docker compose exec <container-name> bash
     Stop & Clean -> docker compose down -v
 
 -> Run Project Automation -> 
