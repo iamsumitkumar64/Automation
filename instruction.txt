@@ -13,14 +13,12 @@
 
 -> If using Dockerfile alone ->
     Build Command -> docker build --no-cache -t <image-name> .
-    Run Command -> docker run -it demoblaze-tests bash
+    Run Command -> docker run -it <container-name> bash
 
--> If using Docker Compose alone ->
-    docker compose up -d --build
--> Open shell in running container
-    docker compose exec demoblaze-test sh
--> Stop & Clean Docker Compose
-    docker compose down -v
+-> If using Docker Compose ->
+    Build Command -> docker compose up -d --build
+    Open shell -> docker compose exec <container-name> sh
+    Stop & Clean -> docker compose down -v
 
 -> Run Project Automation -> 
                 - uv run main.py
