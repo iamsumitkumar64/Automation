@@ -33,4 +33,4 @@ RUN uv sync --frozen
 COPY . .
 
 # Run tests
-# CMD ["uv", "run", "pytest", "./test.py", "-v"]
+CMD ["uv", "run", "./main.py"]
