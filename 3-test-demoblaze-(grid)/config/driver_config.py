@@ -1,0 +1,29 @@
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from config.env_config import EnvConfig
+
+class DriverConfig:
+    driver = None
+
+    @classmethod
+    def get_driver(cls):
+        options = Options()
+
+        if EnvConfig.get_docker_environment() == True:
+            options.add_argument("--headless=new")
+            options.add_argument("--no-sandbox")
+            options.add_argument("--disable-dev-shm-usage")
+            options.add_argument("--disable-gpu")
+            options.add_argument("--window-size=1920,1080")
+
+        if cls.driver is None:
+            cls.driver = webdriver.Chrome(options=options)
+            cls.driver.maximize_window()
+
+        return cls.driver
+
+    @classmethod
+    def quit_driver(cls):
+        if cls.driver:
+            cls.driver.quit()
+            cls.driver = None

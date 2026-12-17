@@ -1,0 +1,14 @@
+services:
+  demoblaze-test:
+    build:
+      context: .
+      dockerfile: dockerfile
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    command: sleep infinity
+    volumes:
+      - ./screenshots:/app/screenshots
+      - ./Reports:/app/Reports
+    # command: uv run ./main.py
