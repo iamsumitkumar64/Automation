@@ -16,9 +16,9 @@ authenticate_data = AuthenticateData().get_data()
 contact_data = ContactData().get_data()
 purchase_data = PurchaseData().get_data()
 
-@pytest.fixture()
-def driver():
-    browser = DriverConfig.get_driver()
+@pytest.fixture(params=["chrome", "firefox", "edge"])
+def driver(request):
+    browser = DriverConfig.get_driver(request.param)
     browser.get(EnvConfig.get_web_page_url() or '')
     yield browser
     DriverConfig().quit_driver()

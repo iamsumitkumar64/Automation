@@ -15,3 +15,11 @@ class EnvConfig:
     @staticmethod
     def get_docker_environment():
         return os.getenv("DOCKER_ENVIRONMENT", "False").lower() == "true"  # Default to False if not set
+
+    @staticmethod
+    def get_headless_environment():
+        return os.getenv("HEADLESS_WEBDRIVER_ENVIRONMENT")
+
+    @staticmethod
+    def get_selenium_grid_url():
+        return os.getenv("SELENIUM_GRID_URL")
