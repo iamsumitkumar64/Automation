@@ -9,7 +9,7 @@ class DriverConfig:
     def get_driver(cls):
         options = Options()
 
-        if EnvConfig.get_docker_environment() == True:
+        if EnvConfig.get_browser_restrict_environment() == True:
             options.add_argument("--headless=new")
             options.add_argument("--no-sandbox")
             options.add_argument("--disable-dev-shm-usage")

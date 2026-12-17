@@ -16,9 +16,9 @@ class DriverConfig:
         config = BROWSER_CONFIG_MAP[browser_type]
         options = config["options_class"]()
 
-        if EnvConfig.get_docker_environment():
+        if EnvConfig.get_browser_restrict_environment():
             for arg in config["docker_args"]:
-                if(EnvConfig().get_headless_environment() == False):
+                if(EnvConfig().get_headless_mode() == False):
                     continue
                 options.add_argument(arg)
 

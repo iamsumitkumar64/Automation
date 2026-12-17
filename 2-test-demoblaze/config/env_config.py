@@ -13,5 +13,5 @@ class EnvConfig:
         return int(os.getenv("GENERIC_DRIVER_WAIT", 10))  # Default to 10 seconds if not set
 
     @staticmethod
-    def get_docker_environment():
-        return os.getenv("DOCKER_ENVIRONMENT", "False").lower() == "true"  # Default to False if not set
+    def get_browser_restrict_environment():
+        return os.getenv("BROWSER_RESTRICT_ENVIRONMENT", "False").lower() == "true"  # Default to False if not set
