@@ -11,14 +11,15 @@ from process.logout_process import LogoutProcess
 from process.login_process import LoginProcess
 from process.contact_process import ContactProcess
 import pytest
+from helper.enum.browser_enum import BrowserEnum
 
 authenticate_data = AuthenticateData().get_data()
 contact_data = ContactData().get_data()
 purchase_data = PurchaseData().get_data()
 
-@pytest.fixture(params=["chrome", "firefox", "edge"])
+@pytest.fixture(params=list(BrowserEnum))
 def driver(request):
-    browser = DriverConfig.get_driver(request.param)
+    browser = DriverConfig.get_driver(request.param.value)
     browser.get(EnvConfig.get_web_page_url() or '')
     yield browser
     DriverConfig().quit_driver()

@@ -1,38 +1,69 @@
--> Prerequisites (Install if not present)
-    uv (Python package & project manager) ->
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-    Python (>= 3.14) ->
-        uv python install 3.14
-    Google Chrome (required for webdriver.Chrome; Selenium Manager handles chromedriver) ->
-        sudo apt update && sudo apt install -y google-chrome-stable
+-------------COMMON INSTRUCITONS-------------
 
 
--> Setup Deps & Env (in project folder)
-    cd <project-folder> && cp .env.example .env && uv sync
+        -> Prerequisites (Install if not present)
+            uv (Python package & project manager) ->
+                curl -LsSf https://astral.sh/uv/install.sh | sh
+            Python (>= 3.14) ->
+                uv python install 3.14
+            Google Chrome (required for webdriver.Chrome; Selenium Manager handles chromedriver) ->
+                sudo apt update && sudo apt install -y google-chrome-stable
 
 
--> If using Dockerfile alone ->
-    Build Command -> docker build --no-cache -t <image-name> .
-    Run Command -> docker run -it <container-name> bash
-
--> If using Docker Compose ->
-    Build Command -> docker compose up -d --build
-    Open shell -> docker compose exec <container-name> bash
-    Stop & Clean -> docker compose down -v
-
--> Run Project Automation -> 
-                - uv run main.py
--> Run Project Pytest -> 
-                - uv run pytest ./test.py -v
--> Run Report Generation -> 
-                - uv run pytest ./test.py  -v -s --html=Reports/report.html --self-contained-html
--> Open Report ->
-                - xdg-open Reports/report.html
-                - use html viewer
-                - live server extension
+        -> Setup Deps & Env (in project folder)
+            cd <project-folder> && cp .env.example .env && uv sync
 
 
--> Manage Dependencies (Optional) -> uv add <package-name>
+        -> If using Dockerfile alone ->
+            Build Command -> docker build --no-cache -t <image-name> .
+            Run Command -> docker run -it <container-name> bash
+
+        -> If using Docker Compose ->
+            Build Command -> docker compose up -d --build
+            Open shell -> docker compose exec <container-name> bash
+            Stop & Clean -> docker compose down -v
+
+        -> Run Project Automation -> 
+                        - uv run main.py
+        -> Run Project Pytest -> 
+                        - uv run pytest ./test.py -v
+        -> Run Report Generation -> 
+                        - uv run pytest ./test.py  -v -s --html=Reports/report.html --self-contained-html
+        -> Open Report ->
+                        - xdg-open Reports/report.html
+                        - use html viewer
+                        - live server extension
 
 
--> Clean up venv & cache (optional) -> find . -type d \( -name ".venv" -o -name "__pycache__" -o -name ".pytest_cache" \) -exec rm -rf {} +
+        -> Manage Dependencies (Optional) -> uv add <package-name>
+
+
+        -> Clean up venv & cache (optional) -> find . -type d \( -name ".venv" -o -name "__pycache__" -o -name ".pytest_cache" \) -exec rm -rf {} +
+
+
+-------------END-------------
+
+
+
+
+
+
+
+
+
+-------------SPECIFIC INSTRUCITONS-------------
+
+
+    3-test-demoblaze-(grid)
+        -> Run with Browser CLI Argument (Grid)
+            uv run main.py chrome
+            uv run main.py firefox
+            uv run main.py edge
+        -> Run Pytest Across All Grid Browsers
+            docker compose exec demoblaze-test-grid uv run pytest ./test.py -v
+        -> View Live Browser UI (Selenium Grid)
+            Set HEADLESS_ENVIRONMENT = False in .env, rebuild (docker compose up -d --build),
+            then open http://localhost:4444 -> Sessions -> click the video icon while tests run.
+
+
+-------------END-------------

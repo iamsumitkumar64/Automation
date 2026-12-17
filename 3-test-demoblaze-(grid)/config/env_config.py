@@ -18,7 +18,7 @@ class EnvConfig:
 
     @staticmethod
     def get_headless_environment():
-        return os.getenv("HEADLESS_WEBDRIVER_ENVIRONMENT")
+        return os.getenv("HEADLESS_WEBDRIVER_ENVIRONMENT", "False").lower() == "true"
 
     @staticmethod
     def get_selenium_grid_url():

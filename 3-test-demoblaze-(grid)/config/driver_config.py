@@ -1,34 +1,26 @@
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options as ChromeOptions
-from selenium.webdriver.edge.options import Options as EdgeOptions
-from selenium.webdriver.firefox.options import Options as FirefoxOptions
 from config.env_config import EnvConfig
+from helper.map.browser_map import BROWSER_CONFIG_MAP
+from helper.enum.browser_enum import BrowserEnum
 import sys
 
 class DriverConfig:
     driver = None
 
     @classmethod
-    def get_driver(cls, browser: str = "chrome"):
-        browser = " ".join(sys.argv[1:]) # For giving cli browser choosing capability
-        browser = browser.lower()
+    def get_driver(cls, browser: str | None = None):
+        if browser is None:
+            browser = sys.argv[1] if len(sys.argv) > 1 else BrowserEnum.CHROME.value
 
-        if browser == "firefox":
-            options = FirefoxOptions()
-        elif browser == "edge":
-            options = EdgeOptions()
-        else:
-            options = ChromeOptions()
+        browser_type = BrowserEnum(browser.lower())
+        config = BROWSER_CONFIG_MAP[browser_type]
+        options = config["options_class"]()
 
-        if EnvConfig.get_docker_environment() == True:
-            if(EnvConfig().get_headless_environment() == True):
-                options.add_argument("--headless=new" if browser != "firefox" else "--headless")
-
-            if browser != "firefox":
-                options.add_argument("--no-sandbox")
-                options.add_argument("--disable-dev-shm-usage")
-                options.add_argument("--disable-gpu")
-                options.add_argument("--window-size=1920,1080")
+        if EnvConfig.get_docker_environment():
+            for arg in config["docker_args"]:
+                if(EnvConfig().get_headless_environment() == False):
+                    continue
+                options.add_argument(arg)
 
         if cls.driver is None:
             grid_url = EnvConfig.get_selenium_grid_url()
