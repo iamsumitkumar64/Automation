@@ -1,0 +1,28 @@
+name : Demoblaze-test-grid-workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  demoblaze-test-grid-job:
+    runs-on : ubuntu-26.04
+
+    steps:
+      - name : Checkout code
+        uses : actions/checkout@v4
+
+      - name : Setup Python
+        uses : actions/setup-python@v4
+
+        with:
+          python-version : 3.14
+      - name : Install dependencies
+        run : |
+          uv sync --frozen
+
+      - name : Run tests
+        run : uv run pytest ./test.py -v
