@@ -31,7 +31,15 @@ jobs:
         run : uv sync --frozen
 
       - name : Run tests
-        run : bash ./run_tests_with_novnc.sh
+        run : |
+          cat << 'EOF' > .env
+          BROWSER_HEADLESS_MODE=${{ secrets.BROWSER_HEADLESS_MODE }}
+          BROWSER_RESTRICT_ENVIRONMENT=${{ secrets.BROWSER_RESTRICT_ENVIRONMENT }}
+          GENERIC_DRIVER_WAIT=${{ secrets.GENERIC_DRIVER_WAIT }}
+          SELENIUM_GRID_URL=${{ secrets.SELENIUM_GRID_URL }}
+          WEB_PAGE_URL=${{ secrets.WEB_PAGE_URL }}
+          EOF
+          bash ./run_tests_with_novnc.sh
 
       - name : Tear down Selenium Grid
         if: always()
