@@ -31,4 +31,8 @@ jobs:
         run : uv sync --frozen
 
       - name : Run tests
-        run : uv run pytest ./test.py -v
+        run : bash ./run_tests_with_novnc.sh
+
+      - name : Tear down Selenium Grid
+        if: always()
+        run : docker compose down --remove-orphans
